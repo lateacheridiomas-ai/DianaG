@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Plan de Estudio — Diana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #F7F4EF;
+      --surface:   #FFFFFF;
+      --ink:       #1A1713;
+      --muted:     #6B6560;
+      --accent:    #3B6EA5;   /* slate blue — calm, studious */
+      --accent2:   #E8A24B;   /* warm amber — highlight */
+      --border:    #E0DBD3;
+      --pill-bg:   #EEF3FA;
+      --pill-text: #2B5282;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 780px;
+      margin: 0 auto 3rem;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .75rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--accent2); }
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .level-badge {
+      display: inline-block;
+      margin-top: 1.25rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .35rem .9rem;
+      border-radius: 99px;
+    }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .card:hover {
+      box-shadow: 0 8px 28px rgba(0,0,0,.08);
+      transform: translateY(-2px);
+    }
+    .card-header {
+      padding: 1.25rem 1.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+    }
+    .card-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .card-subtitle {
+      font-size: .75rem;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+    .card-body {
+      padding: 1.25rem 1.5rem;
+      flex: 1;
+    }
+    .card-body p {
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    /* ── LINKS ── */
+    .links { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+    .links li a {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .6rem .85rem;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: .82rem;
+      font-weight: 500;
+      transition: background .15s, color .15s;
+      border: 1px solid transparent;
+    }
+    .links li a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+    .link-tag {
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.35);
+      padding: .15rem .45rem;
+      border-radius: 5px;
+      margin-left: auto;
+      flex-shrink: 0;
+      opacity: .85;
+    }
+
+    /* ── TIP BOX ── */
+    .tip {
+      max-width: 1100px;
+      margin: 2rem auto 0;
+      background: #FFF8EC;
+      border: 1px solid #F2D9A2;
+      border-radius: 14px;
+      padding: 1rem 1.4rem;
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      font-size: .85rem;
+      color: #7A5A1E;
+      line-height: 1.5;
+    }
+    .tip-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: .05rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .75rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow">Plan personalizado</p>
+    <h1>Bienvenida, <span>Diana</span> 👋</h1>
+    <p>Tu guía de estudio de inglés para principiantes. Haz clic en cualquier enlace para practicar directamente en el sitio web.</p>
+    <span class="level-badge">Nivel A1 — Principiante</span>
+  </div>
+
+  <!-- CARDS GRID -->
+  <div class="grid">
+
+    <!-- 1. Simple Present -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🔵</span>
+        <div>
+          <div class="card-title">Presente Simple</div>
+          <div class="card-subtitle">Simple Present Tense</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Aprende a hablar de rutinas, hechos y cosas que haces habitualmente. Es el tiempo verbal más usado en inglés.</p>
+        <ul class="links">
+          <li><a href="https://www.perfect-english-grammar.com/simple-present.html" target="_blank" rel="noopener">
+            Explicación y reglas básicas <span class="link-tag">Lectura</span>
+          </a></li>
+          <li><a href="https://www.perfect-english-grammar.com/present-simple-exercise-1.html" target="_blank" rel="noopener">
+            Ejercicio 1 — Forma correcta <span class="link-tag">Práctica</span>
+          </a></li>
+          <li><a href="https://www.perfect-english-grammar.com/present-simple-exercise-4.html" target="_blank" rel="noopener">
+            Ejercicio 2 — Oraciones positivas y negativas <span class="link-tag">Práctica</span>
+          </a></li>
+          <li><a href="https://www.englishclub.com/grammar/verb-tenses_present-simple-quiz.php" target="_blank" rel="noopener">
+            Quiz interactivo — EnglishClub <span class="link-tag">Quiz</span>
+          </a></li>
+          <li><a href="https://www.youtube.com/watch?v=RJHfqfKJmHE" target="_blank" rel="noopener">
+            Video explicativo A1 (YouTube) <span class="link-tag">Video</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2. Presentarse -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">👋</span>
+        <div>
+          <div class="card-title">Presentarse</div>
+          <div class="card-subtitle">Introducing Yourself</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Aprende a decir tu nombre, de dónde eres, cuántos años tienes y presentarte en situaciones cotidianas.</p>
+        <ul class="links">
+          <li><a href="https://www.englishclub.com/speaking/greetings.php" target="_blank" rel="noopener">
+            Saludos y presentaciones esenciales <span class="link-tag">Lectura</span>
+          </a></li>
+          <li><a href="https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/verb-be" target="_blank" rel="noopener">
+            British Council — Verb "to be" (I am / My name is) <span class="link-tag">Lección</span>
+          </a></li>
+          <li><a href="https://www.eslfast.com/robot/topics/introduction/introduction01.htm" target="_blank" rel="noopener">
+            Diálogo: presentaciones en inglés <span class="link-tag">Diálogo</span>
+          </a></li>
+          <li><a href="https://www.youtube.com/watch?v=Y5r7VBFvFPs" target="_blank" rel="noopener">
+            Video: How to Introduce Yourself <span class="link-tag">Video</span>
+          </a></li>
+          <li><a href="https://www.englishclub.com/speaking/introducing-yourself-quiz.php" target="_blank" rel="noopener">
+            Quiz — Presentaciones (EnglishClub) <span class="link-tag">Quiz</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3. Mi trabajo -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">💼</span>
+        <div>
+          <div class="card-title">Mi Trabajo</div>
+          <div class="card-subtitle">Talking About Your Job</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Vocabulario de profesiones y frases para describir a qué te dedicas, dónde trabajas y qué haces en tu trabajo.</p>
+        <ul class="links">
+          <li><a href="https://www.englishclub.com/vocabulary/jobs.php" target="_blank" rel="noopener">
+            Lista de profesiones en inglés <span class="link-tag">Vocabulario</span>
+          </a></li>
+          <li><a href="https://learnenglish.britishcouncil.org/vocabulary/a1-a2-vocabulary/jobs-and-work" target="_blank" rel="noopener">
+            British Council — Jobs &amp; Work A1/A2 <span class="link-tag">Lección</span>
+          </a></li>
+          <li><a href="https://www.eslfast.com/robot/topics/work/work01.htm" target="_blank" rel="noopener">
+            Diálogo: hablando del trabajo <span class="link-tag">Diálogo</span>
+          </a></li>
+          <li><a href="https://www.englishclub.com/vocabulary/jobs-quiz.php" target="_blank" rel="noopener">
+            Quiz de profesiones <span class="link-tag">Quiz</span>
+          </a></li>
+          <li><a href="https://quizlet.com/8428826/jobs-and-occupations-flash-cards/" target="_blank" rel="noopener">
+            Flashcards de ocupaciones (Quizlet) <span class="link-tag">Flashcards</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4. Artículos -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">📝</span>
+        <div>
+          <div class="card-title">Artículos</div>
+          <div class="card-subtitle">Articles: a / an / the</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Entiende cuándo usar <em>a</em>, <em>an</em> y <em>the</em> — una de las partes del inglés más diferentes al español.</p>
+        <ul class="links">
+          <li><a href="https://www.perfect-english-grammar.com/articles.html" target="_blank" rel="noopener">
+            Guía completa: a / an / the <span class="link-tag">Lectura</span>
+          </a></li>
+          <li><a href="https://www.perfect-english-grammar.com/articles-exercise-1.html" target="_blank" rel="noopener">
+            Ejercicio 1 — a o an <span class="link-tag">Práctica</span>
+          </a></li>
+          <li><a href="https://www.perfect-english-grammar.com/articles-exercise-2.html" target="_blank" rel="noopener">
+            Ejercicio 2 — a / an / the / nada <span class="link-tag">Práctica</span>
+          </a></li>
+          <li><a href="https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-1" target="_blank" rel="noopener">
+            British Council — Articles (A1) <span class="link-tag">Lección</span>
+          </a></li>
+          <li><a href="https://www.englishclub.com/grammar/articles-quiz.php" target="_blank" rel="noopener">
+            Quiz de artículos (EnglishClub) <span class="link-tag">Quiz</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5. Pronombres sujeto -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🙋</span>
+        <div>
+          <div class="card-title">Pronombres Sujeto</div>
+          <div class="card-subtitle">Subject Pronouns</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>I, you, he, she, it, we, they — aprende cuándo usar cada uno y cómo cambia el verbo con cada pronombre.</p>
+        <ul class="links">
+          <li><a href="https://www.englishclub.com/grammar/pronouns-subject.php" target="_blank" rel="noopener">
+            Explicación — Subject Pronouns <span class="link-tag">Lectura</span>
+          </a></li>
+          <li><a href="https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/personal-pronouns" target="_blank" rel="noopener">
+            British Council — Personal Pronouns A1 <span class="link-tag">Lección</span>
+          </a></li>
+          <li><a href="https://www.perfect-english-grammar.com/subject-pronouns-exercise-1.html" target="_blank" rel="noopener">
+            Ejercicio de pronombres sujeto <span class="link-tag">Práctica</span>
+          </a></li>
+          <li><a href="https://www.englishclub.com/grammar/pronouns-subject-quiz.php" target="_blank" rel="noopener">
+            Quiz — Subject Pronouns <span class="link-tag">Quiz</span>
+          </a></li>
+          <li><a href="https://www.youtube.com/watch?v=5FBMnNFU8Lg" target="_blank" rel="noopener">
+            Video explicativo en español / inglés <span class="link-tag">Video</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 6. Pronombres objeto -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🎯</span>
+        <div>
+          <div class="card-title">Pronombres Objeto</div>
+          <div class="card-subtitle">Object Pronouns</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Me, you, him, her, it, us, them — aprende a usarlos después de verbos y preposiciones como <em>"for him"</em>, <em>"call her"</em>.</p>
+        <ul class="links">
+          <li><a href="https://www.englishclub.com/grammar/pronouns-object.php" target="_blank" rel="noopener">
+            Explicación — Object Pronouns <span class="link-tag">Lectura</span>
+          </a></li>
+          <li><a href="https://www.perfect-english-grammar.com/object-pronouns-exercise-1.html" target="_blank" rel="noopener">
+            Ejercicio 1 — Object pronouns <span class="link-tag">Práctica</span>
+          </a></li>
+          <li><a href="https://www.perfect-english-grammar.com/subject-and-object-pronouns-exercise-1.html" target="_blank" rel="noopener">
+            Ejercicio mixto sujeto + objeto <span class="link-tag">Práctica</span>
+          </a></li>
+          <li><a href="https://www.englishclub.com/grammar/pronouns-object-quiz.php" target="_blank" rel="noopener">
+            Quiz — Object Pronouns <span class="link-tag">Quiz</span>
+          </a></li>
+          <li><a href="https://quizlet.com/213042906/subject-and-object-pronouns-flash-cards/" target="_blank" rel="noopener">
+            Flashcards sujeto &amp; objeto (Quizlet) <span class="link-tag">Flashcards</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <!-- TIP BOX -->
+  <div class="tip" style="max-width:1100px; margin: 2rem auto 0;">
+    <span class="tip-icon">💡</span>
+    <span><strong>Consejo para Diana:</strong> Practica cada tema 15–20 minutos al día. Empieza leyendo la explicación, luego haz los ejercicios y termina con el quiz para medir tu progreso. ¡Pequeños pasos cada día llevan a grandes resultados!</span>
+  </div>
+
+  <footer style="margin-top:2.5rem;">
+    Plan de estudio personalizado para Diana &nbsp;·&nbsp; Inglés A1 &nbsp;·&nbsp; Todos los enlaces abren en una nueva pestaña
+  </footer>
+
+</body>
+</html>
